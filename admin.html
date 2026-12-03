@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071521">
+<title>Admin Dashboard | RoyalStitch</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="admin-top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✺</span><span><strong>RoyalStitch</strong><small>CONTENT ADMIN</small></span></a><a href="index.html" class="preview-link">View website ↗</a></header>
+<main class="admin-wrap">
+<section id="loginPanel" class="login-card">
+  <p class="eyebrow">RESTRICTED AREA</p><h1>Admin sign in</h1><p class="muted">Sign in to manage website text, banners and collection images.</p>
+  <form id="loginForm"><label>Admin email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@gmail.com" required></label>
+  <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password" required></label>
+  <button class="primary" type="submit">Sign in to dashboard →</button><p id="loginError" class="error" aria-live="polite"></p></form>
+  <div class="security-note"><strong>Demo credentials</strong><br>Email: <code>admin@gmail.com</code><br>Password: <code>ChangeMe123!</code><br><small>Frontend demo only. Do not use these credentials on a public live website.</small></div>
+</section>
+<section id="dashboard" hidden>
+  <div class="dash-heading"><div><p class="eyebrow">WEBSITE CONTROL CENTER</p><h1>Content dashboard</h1><p class="muted">Edit content and images, then save to preview your changes on this browser.</p></div><button id="logoutBtn" class="secondary">Log out</button></div>
+  <div class="notice"><strong>Important:</strong> This starter version saves changes in this browser using local storage. Real admin-only security and shared changes across devices require a backend, database, and server-side authentication.</div>
+  <form id="contentForm">
+    <section class="editor-card"><h2>Brand & announcement</h2><div class="field-grid"><label>Business / brand name<input id="brand" required></label><label>Top announcement bar<input id="announcement"></label></div></section>
+    <section class="editor-card"><h2>Hero banner</h2><div class="field-grid"><label>Small eyebrow text<input id="heroEyebrow"></label><label>Main headline<input id="heroTitle"></label><label>Gold emphasized headline<input id="heroEmphasis"></label><label>Side note (use | for line break)<input id="heroNote"></label></div><label>Hero description<textarea id="heroCopy" rows="3"></textarea></label><div class="upload-row"><label>Replace hero image<input id="heroImageUpload" type="file" accept="image/*"></label><div id="heroImagePreview" class="image-preview"></div></div></section>
+    <section class="editor-card"><h2>Collections section</h2><div class="field-grid"><label>Section headline<input id="collectionsTitle"></label><label>Intro text<input id="collectionsIntro"></label></div><div id="collectionsEditor" class="collections-editor"></div><button type="button" id="addCollection" class="secondary">+ Add collection</button></section>
+    <section class="editor-card"><h2>Manufacturing section</h2><label>Headline (use | for line break)<input id="manufacturingTitle"></label><label>Description<textarea id="manufacturingCopy" rows="3"></textarea></label></section>
+    <section class="editor-card"><h2>Custom order section</h2><label>Headline (use | for line break)<input id="customTitle"></label><label>Description<textarea id="customCopy" rows="3"></textarea></label></section>
+    <div class="save-bar"><span id="saveStatus" aria-live="polite">Unsaved changes are not applied until you save.</span><button type="submit" class="primary">Save website changes</button><button type="button" id="resetBtn" class="secondary">Reset demo content</button></div>
+  </form>
+</section>
+</main>
+<script src="admin.js"></script>
+</body></html>
